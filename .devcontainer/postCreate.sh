@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Fix ownership of mounted volumes (Docker creates them as root)
-sudo chown -R vscode:vscode /home/vscode/.claude
+sudo chown -R vscode:vscode $HOME/.claude
 
 echo "postCreate.sh successful"
 
