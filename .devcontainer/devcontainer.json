@@ -1,0 +1,26 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/ubuntu
+{
+    "name": "coding-agent-patterns",
+    // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+    "image": "mcr.microsoft.com/devcontainers/base:noble",
+    
+    "mounts": [
+      "source=${localWorkspaceFolderBasename}-shell-history,target=/home/vscode/.zsh_history,type=volume",
+      "source=${localWorkspaceFolderBasename}-claude-config,target=/home/vscode/.claude,type=volume"
+    ],
+
+    "containerEnv": {
+      "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+    },
+  
+    // "forwardPorts": [],
+    "postCreateCommand": ".devcontainer/postCreate.sh",
+    "postStartCommand": ".devcontainer/postStart.sh",
+
+    // Configure tool-specific properties.
+    // "customizations": {},
+
+    // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+    // "remoteUser": "root"
+}
